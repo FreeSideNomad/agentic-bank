@@ -1,0 +1,27 @@
+{
+  "processed_files": 5,
+  "successful": 5,
+  "failed": 0,
+  "files": {
+    "accenture_banking_consumer_study_2025.pdf": {
+      "pages": 38,
+      "success": true
+    },
+    "accenture_banking_trends_2025.pdf": {
+      "pages": 48,
+      "success": true
+    },
+    "accenture_banking_trends_2024.pdf": {
+      "pages": 48,
+      "success": true
+    },
+    "deloitte_treasury_survey_2024.pdf": {
+      "pages": 22,
+      "success": true
+    },
+    "convera_fintech_2025_report.pdf": {
+      "pages": 47,
+      "success": true
+    }
+  }
+}
