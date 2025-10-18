@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H6: Real-Time Payment Tracking - Treasury Agent</title>
+    <style>
+        /* ===================================
+           DESIGN SYSTEM - REUSE ACROSS ALL MOCKUPS
+           =================================== */
+
+        :root {
+            /* Colors */
+            --primary: #1E40AF;
+            --primary-hover: #1E3A8A;
+            --primary-light: #DBEAFE;
+
+            --success: #059669;
+            --success-light: #D1FAE5;
+
+            --warning: #D97706;
+            --warning-light: #FEF3C7;
+
+            --danger: #DC2626;
+            --danger-light: #FEE2E2;
+
+            --neutral-50: #F9FAFB;
+            --neutral-100: #F3F4F6;
+            --neutral-200: #E5E7EB;
+            --neutral-300: #D1D5DB;
+            --neutral-400: #9CA3AF;
+            --neutral-500: #6B7280;
+            --neutral-700: #374151;
+            --neutral-900: #111827;
+
+            /* Spacing (8px grid) */
+            --space-1: 8px;
+            --space-2: 16px;
+            --space-3: 24px;
+            --space-4: 32px;
+            --space-5: 40px;
+            --space-6: 48px;
+
+            /* Typography */
+            --font-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            --font-mono: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+
+            --text-xs: 12px;
+            --text-sm: 14px;
+            --text-base: 16px;
+            --text-lg: 18px;
+            --text-xl: 20px;
+            --text-2xl: 24px;
+            --text-3xl: 32px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+            /* Borders */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+        }
+
+        /* ===================================
+           BASE STYLES
+           =================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-base);
+            font-size: var(--text-base);
+            color: var(--neutral-900);
+            background: var(--neutral-50);
+            line-height: 1.6;
+        }
+
+        /* ===================================
+           REUSABLE COMPONENTS
+           =================================== */
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: var(--space-2) var(--space-3);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neutral-200);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--neutral-200);
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: 4px var(--space-2);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .badge-neutral {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--neutral-200);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===================================
+           LAYOUT
+           =================================== */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-3);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: var(--space-3);
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .page-header {
+            margin-bottom: var(--space-4);
+        }
+
+        .page-header h1 {
+            font-size: var(--text-3xl);
+            color: var(--neutral-900);
+            margin-bottom: var(--space-2);
+        }
+
+        .page-header p {
+            font-size: var(--text-lg);
+            color: var(--neutral-500);
+        }
+
+        /* ===================================
+           TIMELINE STYLES
+           =================================== */
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            margin: var(--space-5) 0;
+            padding: 0 var(--space-3);
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: var(--neutral-200);
+            z-index: 1;
+        }
+
+        .timeline-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: var(--primary);
+            width: 50%;
+            transition: width 0.5s ease;
+        }
+
+        .timeline-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            max-width: 150px;
+        }
+
+        .node-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 4px solid var(--neutral-200);
+            margin-bottom: var(--space-2);
+            transition: all 0.3s ease;
+        }
+
+        .node-circle.completed {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .node-circle.in-progress {
+            background: white;
+            border-color: var(--primary);
+            border-width: 4px;
+        }
+
+        .node-circle.pending {
+            background: white;
+            border-color: var(--neutral-200);
+        }
+
+        .node-label {
+            text-align: center;
+            font-size: var(--text-sm);
+            color: var(--neutral-700);
+            font-weight: 500;
+            max-width: 120px;
+        }
+
+        .node-time {
+            text-align: center;
+            font-size: var(--text-xs);
+            color: var(--neutral-400);
+            margin-top: var(--space-1);
+        }
+
+        /* ===================================
+           STATUS CARD
+           =================================== */
+
+        .status-card {
+            background: var(--primary-light);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin: var(--space-4) 0;
+        }
+
+        .status-card h3 {
+            color: var(--primary);
+            font-size: var(--text-xl);
+            margin-bottom: var(--space-2);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .status-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-2) 0;
+            border-bottom: 1px solid rgba(30, 64, 175, 0.2);
+        }
+
+        .status-detail:last-child {
+            border-bottom: none;
+        }
+
+        .status-label {
+            font-weight: 500;
+            color: var(--neutral-700);
+        }
+
+        .status-value {
+            color: var(--neutral-900);
+            font-weight: 600;
+        }
+
+        /* ===================================
+           COLLAPSIBLE DETAILS
+           =================================== */
+
+        .collapsible {
+            margin: var(--space-4) 0;
+        }
+
+        .collapsible-header {
+            background: white;
+            border: 1px solid var(--neutral-200);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .collapsible-header:hover {
+            background: var(--neutral-50);
+        }
+
+        .collapsible-header h4 {
+            font-size: var(--text-lg);
+            color: var(--neutral-900);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .collapsible-arrow {
+            color: var(--neutral-400);
+            transition: transform 0.3s;
+        }
+
+        .collapsible-arrow.open {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .collapsible-content.open {
+            max-height: 500px;
+        }
+
+        .collapsible-inner {
+            background: white;
+            border: 1px solid var(--neutral-200);
+            border-top: none;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            padding: var(--space-3);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-2) 0;
+            border-bottom: 1px solid var(--neutral-100);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--neutral-500);
+            font-size: var(--text-sm);
+        }
+
+        .detail-value {
+            color: var(--neutral-900);
+            font-weight: 500;
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+        }
+
+        /* ===================================
+           SIDEBAR
+           =================================== */
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-4);
+            margin-top: var(--space-4);
+        }
+
+        @media (min-width: 768px) {
+            .content-wrapper {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .info-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            border-left: 4px solid var(--danger);
+        }
+
+        .info-card.benefit {
+            border-left-color: var(--success);
+        }
+
+        .info-card h4 {
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-2);
+            color: var(--neutral-900);
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            padding: var(--space-1) 0;
+            padding-left: var(--space-3);
+            position: relative;
+            color: var(--neutral-700);
+            font-size: var(--text-sm);
+        }
+
+        .info-card li::before {
+            content: "•";
+            position: absolute;
+            left: var(--space-1);
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        .info-card.benefit li::before {
+            content: "✓";
+            color: var(--success);
+        }
+
+        /* ===================================
+           COMPARISON CALLOUT
+           =================================== */
+
+        .comparison {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FED7AA 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin: var(--space-4) 0;
+            border: 2px solid var(--warning);
+        }
+
+        .comparison h4 {
+            color: var(--warning);
+            font-size: var(--text-xl);
+            margin-bottom: var(--space-3);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-3);
+        }
+
+        @media (min-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .comparison-item {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: var(--space-3);
+        }
+
+        .comparison-label {
+            font-weight: 600;
+            color: var(--neutral-700);
+            margin-bottom: var(--space-1);
+            font-size: var(--text-sm);
+            text-transform: uppercase;
+        }
+
+        .comparison-value {
+            font-size: var(--text-lg);
+            color: var(--neutral-900);
+        }
+
+        /* ===================================
+           AUTO-REFRESH INDICATOR
+           =================================== */
+
+        .refresh-indicator {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-3);
+            background: var(--neutral-100);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            color: var(--neutral-700);
+            width: fit-content;
+        }
+
+        /* Mobile-first responsive */
+        @media (min-width: 768px) {
+            .container {
+                padding: var(--space-4);
+            }
+
+            .timeline {
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .timeline {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .timeline-line {
+                display: none;
+            }
+
+            .timeline-node {
+                flex-direction: row;
+                max-width: 100%;
+                margin-bottom: var(--space-3);
+            }
+
+            .node-circle {
+                margin-bottom: 0;
+                margin-right: var(--space-2);
+            }
+
+            .node-label {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!--
+    TECHNICAL ARCHITECTURE: SWIFT GPI INTEGRATION
+
+    Primary Bank: B3 Bank (Big Blue Bank) - aggregator portal
+    Data Standard: SWIFT gpi (global payments innovation)
+    Integration Type: SWIFT gpi Tracker API
+
+    Data Flow:
+    1. B3 Bank initiates cross-border payment via SWIFT network
+    2. Payment passes through correspondent banks (Commerzbank, Deutsche Bank)
+    3. Each bank updates payment status in SWIFT gpi network
+    4. B3 Bank's gpi Tracker API provides real-time status updates
+    5. Treasury Agent queries B3 Bank gpi API every 30 seconds
+    6. Agent presents unified tracking timeline with ETA predictions
+
+    Update Frequency: Real-time via WebSocket (simulated with setTimeout for mockup)
+    Benefits vs Traditional:
+    - Eliminates "informational black holes"
+    - Real-time visibility into correspondent bank processing
+    - Proactive notifications on delays or issues
+    - 80% reduction in status inquiry calls/emails
+    - End-to-end tracking from initiation to settlement
+    -->
+
+    <div class="container">
+        <!-- Back to Index Link -->
+        <a href="index.html" class="back-link">
+            <span>←</span>
+            <span>Back to Index</span>
+        </a>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>H6: Real-Time Transparency - Payment Tracking</h1>
+            <p>Cross-border payment tracking with SWIFT gpi integration</p>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Payment Information Card -->
+                <div class="card" style="margin-bottom: var(--space-4);">
+                    <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-3); color: var(--neutral-900);">
+                        Payment to Siemens AG
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-3);">
+                        <div>
+                            <div class="detail-label">Amount</div>
+                            <div style="font-size: var(--text-xl); font-weight: 600; color: var(--neutral-900);">€125,000.00</div>
+                        </div>
+                        <div>
+                            <div class="detail-label">Reference</div>
+                            <div class="detail-value">INV-2024-03847</div>
+                        </div>
+                        <div>
+                            <div class="detail-label">Initiated</div>
+                            <div style="font-weight: 500;">Today, 10:42 AM EST</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auto-refresh Indicator -->
+                <div class="refresh-indicator" style="margin-bottom: var(--space-4);">
+                    <div class="spinner"></div>
+                    <span>Auto-refreshing every 30 seconds</span>
+                </div>
+
+                <!-- Timeline -->
+                <div class="timeline">
+                    <div class="timeline-line">
+                        <div class="timeline-progress" id="timelineProgress"></div>
+                    </div>
+
+                    <div class="timeline-node">
+                        <div class="node-circle completed">
+                            <span style="font-size: var(--text-lg);">✓</span>
+                        </div>
+                        <div class="node-label">Initiated</div>
+                        <div class="node-time">10:42 AM</div>
+                    </div>
+
+                    <div class="timeline-node">
+                        <div class="node-circle completed">
+                            <span style="font-size: var(--text-lg);">✓</span>
+                        </div>
+                        <div class="node-label">Submitted to B3 Bank</div>
+                        <div class="node-time">10:43 AM</div>
+                    </div>
+
+                    <div class="timeline-node">
+                        <div class="node-circle in-progress" id="node3">
+                            <div class="spinner"></div>
+                        </div>
+                        <div class="node-label">Correspondent Bank (Commerzbank)</div>
+                        <div class="node-time">In progress</div>
+                    </div>
+
+                    <div class="timeline-node">
+                        <div class="node-circle pending" id="node4">
+                            <span style="color: var(--neutral-300);">○</span>
+                        </div>
+                        <div class="node-label">Beneficiary Bank (Deutsche Bank)</div>
+                        <div class="node-time">Pending</div>
+                    </div>
+
+                    <div class="timeline-node">
+                        <div class="node-circle pending" id="node5">
+                            <span style="color: var(--neutral-300);">○</span>
+                        </div>
+                        <div class="node-label">Settled</div>
+                        <div class="node-time">Pending</div>
+                    </div>
+                </div>
+
+                <!-- Current Status Card -->
+                <div class="status-card" id="statusCard">
+                    <h3>
+                        <div class="spinner"></div>
+                        Currently: Processing at Correspondent Bank
+                    </h3>
+                    <div style="margin-top: var(--space-3);">
+                        <div class="status-detail">
+                            <span class="status-label">Bank</span>
+                            <span class="status-value">Commerzbank AG, Frankfurt</span>
+                        </div>
+                        <div class="status-detail">
+                            <span class="status-label">Processing Time</span>
+                            <span class="status-value" id="processingTime">2 hours 14 min</span>
+                        </div>
+                        <div class="status-detail">
+                            <span class="status-label">Estimated Completion</span>
+                            <span class="status-value">Today 5:00 PM CET (1.5 hours)</span>
+                        </div>
+                        <div class="status-detail">
+                            <span class="status-label">Status</span>
+                            <span class="badge badge-warning">Processing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SWIFT gpi Details (Collapsible) -->
+                <div class="collapsible">
+                    <div class="collapsible-header" onclick="toggleCollapsible()">
+                        <h4>
+                            <span>📋</span>
+                            <span>SWIFT gpi Details</span>
+                        </h4>
+                        <span class="collapsible-arrow" id="arrow">▼</span>
+                    </div>
+                    <div class="collapsible-content" id="collapsibleContent">
+                        <div class="collapsible-inner">
+                            <div class="detail-row">
+                                <span class="detail-label">UETR (Unique End-to-End Transaction Reference)</span>
+                                <span class="detail-value">97ed4827-7b6f-4491-a06f-b78e11c9e678</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Sender BIC</span>
+                                <span class="detail-value">B3BKUS33XXX</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Correspondent BIC</span>
+                                <span class="detail-value">COBADEFFXXX</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Beneficiary BIC</span>
+                                <span class="detail-value">DEUTDEFFXXX</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Deducted Fees</span>
+                                <span class="detail-value">$35.00 (B3 Bank), €15.00 (Commerzbank)</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Exchange Rate</span>
+                                <span class="detail-value">1 USD = 0.9234 EUR</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">SLA Status</span>
+                                <span class="detail-value">
+                                    <span class="badge badge-success">On Track</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Callout -->
+                <div class="comparison">
+                    <h4>
+                        <span>📊</span>
+                        <span>Traditional vs. Agentic Approach</span>
+                    </h4>
+                    <div class="comparison-grid">
+                        <div class="comparison-item">
+                            <div class="comparison-label">Traditional Banking</div>
+                            <div class="comparison-value" style="color: var(--danger);">
+                                "Processing" - No Details<br>
+                                <span style="font-size: var(--text-sm); color: var(--neutral-500);">
+                                    Call bank for updates<br>
+                                    Average wait: 15-30 min
+                                </span>
+                            </div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-label">Agentic AI Platform</div>
+                            <div class="comparison-value" style="color: var(--success);">
+                                Real-Time Chain Tracking<br>
+                                <span style="font-size: var(--text-sm); color: var(--neutral-500);">
+                                    Instant visibility<br>
+                                    80% fewer inquiry calls
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div style="margin-top: var(--space-4);">
+                    <button class="btn btn-secondary" onclick="showInvestigationModal()">
+                        Request Investigation
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Pain Points Card -->
+                <div class="info-card">
+                    <h4>Current Issues Without AI</h4>
+                    <ul>
+                        <li>"Informational black holes" - can't see who's working on issues</li>
+                        <li>Payment status inquiries = primary reason for calls to banks</li>
+                        <li>>50% say bank too slow to respond</li>
+                        <li>No visibility into correspondent bank processing</li>
+                        <li>Manual follow-up creates delays and frustration</li>
+                    </ul>
+                </div>
+
+                <!-- Benefits Card -->
+                <div class="info-card benefit">
+                    <h4>Agentic Benefits</h4>
+                    <ul>
+                        <li>Real-time SWIFT gpi tracking integration</li>
+                        <li>Proactive push notifications on status changes</li>
+                        <li>80% reduction in inquiry calls/emails</li>
+                        <li>End-to-end visibility across correspondent banks</li>
+                        <li>Automated ETA predictions based on historical data</li>
+                        <li>Instant access to fees, FX rates, and routing details</li>
+                    </ul>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="card">
+                    <h4 style="font-size: var(--text-lg); margin-bottom: var(--space-2); color: var(--neutral-900);">
+                        Key Metrics
+                    </h4>
+                    <div style="margin-bottom: var(--space-2);">
+                        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--success);">80%</div>
+                        <div style="font-size: var(--text-sm); color: var(--neutral-500);">Reduction in status inquiry calls</div>
+                    </div>
+                    <div style="margin-bottom: var(--space-2);">
+                        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--primary);">Real-time</div>
+                        <div style="font-size: var(--text-sm); color: var(--neutral-500);">Visibility across payment chain</div>
+                    </div>
+                    <div>
+                        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--warning);">&lt;30 sec</div>
+                        <div style="font-size: var(--text-sm); color: var(--neutral-500);">vs. 15-30 min phone wait</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-refresh simulation - moves payment to next stage after 5 seconds
+        let refreshCount = 0;
+
+        function simulateProgress() {
+            refreshCount++;
+
+            if (refreshCount === 1) {
+                // After 5 seconds, move to Node 4 (Beneficiary Bank)
+                setTimeout(() => {
+                    // Update Node 3 to completed
+                    const node3 = document.getElementById('node3');
+                    node3.classList.remove('in-progress');
+                    node3.classList.add('completed');
+                    node3.innerHTML = '<span style="font-size: var(--text-lg); color: white;">✓</span>';
+
+                    // Update Node 4 to in-progress
+                    const node4 = document.getElementById('node4');
+                    node4.classList.remove('pending');
+                    node4.classList.add('in-progress');
+                    node4.innerHTML = '<div class="spinner"></div>';
+
+                    // Update progress bar
+                    document.getElementById('timelineProgress').style.width = '75%';
+
+                    // Update status card
+                    document.getElementById('statusCard').innerHTML = `
+                        <h3>
+                            <div class="spinner"></div>
+                            Currently: Processing at Beneficiary Bank
+                        </h3>
+                        <div style="margin-top: var(--space-3);">
+                            <div class="status-detail">
+                                <span class="status-label">Bank</span>
+                                <span class="status-value">Deutsche Bank AG, Frankfurt</span>
+                            </div>
+                            <div class="status-detail">
+                                <span class="status-label">Processing Time</span>
+                                <span class="status-value">12 min</span>
+                            </div>
+                            <div class="status-detail">
+                                <span class="status-label">Estimated Completion</span>
+                                <span class="status-value">Today 5:00 PM CET (45 minutes)</span>
+                            </div>
+                            <div class="status-detail">
+                                <span class="status-label">Status</span>
+                                <span class="badge badge-warning">Processing</span>
+                            </div>
+                        </div>
+                    `;
+
+                    // Show notification
+                    showNotification('Payment Update', 'Now processing at Deutsche Bank AG');
+                }, 5000);
+            }
+        }
+
+        function showNotification(title, message) {
+            // Create a simple notification banner
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: white;
+                border: 2px solid var(--success);
+                border-radius: var(--radius-lg);
+                padding: var(--space-3);
+                box-shadow: var(--shadow-lg);
+                z-index: 1000;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.innerHTML = `
+                <div style="font-weight: 600; color: var(--success); margin-bottom: var(--space-1);">${title}</div>
+                <div style="font-size: var(--text-sm); color: var(--neutral-700);">${message}</div>
+            `;
+            document.body.appendChild(notification);
+
+            // Remove after 4 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+
+        // Toggle collapsible section
+        function toggleCollapsible() {
+            const content = document.getElementById('collapsibleContent');
+            const arrow = document.getElementById('arrow');
+
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                arrow.classList.remove('open');
+            } else {
+                content.classList.add('open');
+                arrow.classList.add('open');
+            }
+        }
+
+        // Show investigation modal (simplified for mockup)
+        function showInvestigationModal() {
+            alert('Investigation Request\n\nThis would open a modal form to:\n- Describe the issue\n- Request escalation to correspondent bank\n- Add notes for bank relationship manager\n\nFor this mockup, this is simulated with an alert.');
+        }
+
+        // Initialize auto-refresh simulation
+        simulateProgress();
+
+        // Add CSS animations for notifications
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

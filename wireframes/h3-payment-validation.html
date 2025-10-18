@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H3: Error Prevention - Pre-Validation Payment Flow</title>
+    <style>
+        /* ===================================
+           DESIGN SYSTEM - REUSE ACROSS ALL MOCKUPS
+           =================================== */
+
+        :root {
+            /* Colors */
+            --primary: #1E40AF;
+            --primary-hover: #1E3A8A;
+            --primary-light: #DBEAFE;
+
+            --success: #059669;
+            --success-light: #D1FAE5;
+
+            --warning: #D97706;
+            --warning-light: #FEF3C7;
+
+            --danger: #DC2626;
+            --danger-light: #FEE2E2;
+
+            --neutral-50: #F9FAFB;
+            --neutral-100: #F3F4F6;
+            --neutral-200: #E5E7EB;
+            --neutral-300: #D1D5DB;
+            --neutral-400: #9CA3AF;
+            --neutral-500: #6B7280;
+            --neutral-700: #374151;
+            --neutral-900: #111827;
+
+            /* Spacing (8px grid) */
+            --space-1: 8px;
+            --space-2: 16px;
+            --space-3: 24px;
+            --space-4: 32px;
+            --space-5: 40px;
+            --space-6: 48px;
+
+            /* Typography */
+            --font-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            --font-mono: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+
+            --text-xs: 12px;
+            --text-sm: 14px;
+            --text-base: 16px;
+            --text-lg: 18px;
+            --text-xl: 20px;
+            --text-2xl: 24px;
+            --text-3xl: 32px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+            /* Borders */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+        }
+
+        /* ===================================
+           BASE STYLES
+           =================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-base);
+            font-size: var(--text-base);
+            color: var(--neutral-900);
+            background: var(--neutral-50);
+            line-height: 1.6;
+        }
+
+        /* ===================================
+           REUSABLE COMPONENTS
+           =================================== */
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: var(--space-2) var(--space-3);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neutral-200);
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--neutral-200);
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: 4px var(--space-2);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .badge-neutral {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        /* Message Bubbles (Conversational UI) */
+        .message {
+            margin-bottom: var(--space-3);
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .message-user {
+            justify-content: flex-end;
+        }
+
+        .message-agent {
+            justify-content: flex-start;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+        }
+
+        .message-user .message-bubble {
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: var(--radius-sm);
+        }
+
+        .message-agent .message-bubble {
+            background: white;
+            color: var(--neutral-900);
+            border: 1px solid var(--neutral-200);
+            border-bottom-left-radius: var(--radius-sm);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            max-width: 600px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===================================
+           LAYOUT
+           =================================== */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-3);
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            border-bottom: 1px solid var(--neutral-200);
+            padding: var(--space-3);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+
+        .back-link:hover {
+            color: var(--primary-hover);
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: var(--space-4);
+        }
+
+        .page-header h1 {
+            font-size: var(--text-2xl);
+            color: var(--neutral-900);
+            margin-bottom: var(--space-2);
+        }
+
+        /* Content Layout */
+        .content-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-4);
+        }
+
+        @media (min-width: 1024px) {
+            .content-layout {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Step Flow */
+        .step-flow {
+            margin-bottom: var(--space-4);
+        }
+
+        .step {
+            margin-bottom: var(--space-4);
+            padding-bottom: var(--space-4);
+            border-bottom: 1px solid var(--neutral-200);
+        }
+
+        .step:last-child {
+            border-bottom: none;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            margin-bottom: var(--space-3);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: var(--text-base);
+        }
+
+        .step-title {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--neutral-900);
+        }
+
+        /* Validation Results */
+        .validation-list {
+            list-style: none;
+            margin-bottom: var(--space-3);
+        }
+
+        .validation-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-2);
+            padding: var(--space-2);
+            margin-bottom: var(--space-2);
+            border-radius: var(--radius-md);
+            background: var(--neutral-50);
+        }
+
+        .validation-icon {
+            font-size: var(--text-xl);
+            line-height: 1;
+        }
+
+        .validation-content {
+            flex: 1;
+        }
+
+        .validation-label {
+            font-weight: 600;
+            color: var(--neutral-900);
+            margin-bottom: 4px;
+        }
+
+        .validation-detail {
+            font-size: var(--text-sm);
+            color: var(--neutral-700);
+        }
+
+        /* Payment Plan */
+        .payment-plan {
+            background: var(--primary-light);
+            padding: var(--space-3);
+            border-radius: var(--radius-md);
+            border: 2px solid var(--primary);
+            margin-bottom: var(--space-3);
+        }
+
+        .payment-plan-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-1) 0;
+            border-bottom: 1px solid var(--neutral-200);
+        }
+
+        .payment-plan-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            padding-top: var(--space-2);
+        }
+
+        .payment-plan-label {
+            color: var(--neutral-700);
+            font-size: var(--text-sm);
+        }
+
+        .payment-plan-value {
+            color: var(--neutral-900);
+            font-weight: 600;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .sidebar-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            box-shadow: var(--shadow-md);
+        }
+
+        .sidebar-card h3 {
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-2);
+            color: var(--neutral-900);
+        }
+
+        .sidebar-card ul {
+            list-style: none;
+        }
+
+        .sidebar-card li {
+            font-size: var(--text-sm);
+            padding-left: var(--space-3);
+            margin-bottom: var(--space-1);
+            position: relative;
+        }
+
+        .issues li:before {
+            content: "⚠";
+            position: absolute;
+            left: 0;
+            color: var(--danger);
+        }
+
+        .benefits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+        }
+
+        .comparison-card {
+            background: linear-gradient(135deg, var(--success-light) 0%, var(--primary-light) 100%);
+            border: 2px solid var(--success);
+        }
+
+        .comparison-card .metric {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            padding: var(--space-2);
+            margin-top: var(--space-2);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--neutral-200);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .validation-progress {
+            display: none;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-3);
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-3);
+        }
+
+        .validation-progress.active {
+            display: flex;
+        }
+
+        /* Message Time */
+        .message-time {
+            font-size: var(--text-xs);
+            color: var(--neutral-500);
+            margin-top: var(--space-1);
+        }
+
+        /* Editable Field */
+        .editable {
+            position: relative;
+        }
+
+        .edit-mode .payment-plan-value {
+            border: 2px solid var(--primary);
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            background: white;
+        }
+
+        /* Mobile-first responsive */
+        @media (min-width: 768px) {
+            .container {
+                padding: var(--space-4);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .payment-plan-row {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="index.html" class="back-link">← Back to Index</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>H3: Error Prevention - Pre-Validation Payment Flow</h1>
+            <span class="badge badge-warning">HIGH</span>
+        </div>
+
+        <!-- Content Layout -->
+        <div class="content-layout">
+            <!-- Main Payment Flow -->
+            <div class="main-content">
+                <h2 style="margin-bottom: var(--space-3); font-size: var(--text-xl);">Payment Initiation with Real-Time Pre-Validation</h2>
+
+                <div class="step-flow">
+                    <!-- Step 1: User Input -->
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number">1</span>
+                            <span class="step-title">User Input</span>
+                        </div>
+
+                        <div class="message message-user">
+                            <div class="message-bubble">
+                                Pay Acme Corp fifty thousand dollars
+                                <div class="message-time">Today 2:15 PM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Validation -->
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number">2</span>
+                            <span class="step-title">Agent Validation</span>
+                        </div>
+
+                        <div id="validationProgress" class="validation-progress">
+                            <div class="spinner"></div>
+                            <span>Running pre-validation checks...</span>
+                        </div>
+
+                        <div id="validationResults" class="message message-agent">
+                            <div class="message-bubble" style="max-width: 100%;">
+                                <p style="font-weight: 600; margin-bottom: var(--space-3); color: var(--neutral-900);">
+                                    Payment validation complete. Here's what I found:
+                                </p>
+
+                                <ul class="validation-list">
+                                    <li class="validation-item">
+                                        <span class="validation-icon">✅</span>
+                                        <div class="validation-content">
+                                            <div class="validation-label">Beneficiary Verified</div>
+                                            <div class="validation-detail">Acme Corp found with verified account ending in *7834</div>
+                                        </div>
+                                    </li>
+
+                                    <li class="validation-item">
+                                        <span class="validation-icon">✅</span>
+                                        <div class="validation-content">
+                                            <div class="validation-label">Amount Confirmed</div>
+                                            <div class="validation-detail">$50,000.00 USD</div>
+                                        </div>
+                                    </li>
+
+                                    <li class="validation-item">
+                                        <span class="validation-icon">✅</span>
+                                        <div class="validation-content">
+                                            <div class="validation-label">Balance Check</div>
+                                            <div class="validation-detail">Current balance: $72,430 (sufficient funds available)</div>
+                                        </div>
+                                    </li>
+
+                                    <li class="validation-item" style="background: var(--warning-light);">
+                                        <span class="validation-icon">⚠️</span>
+                                        <div class="validation-content">
+                                            <div class="validation-label">Approval Required</div>
+                                            <div class="validation-detail">Amount exceeds your $25,000 limit. Routing to CFO for approval.</div>
+                                        </div>
+                                    </li>
+
+                                    <li class="validation-item">
+                                        <span class="validation-icon">✅</span>
+                                        <div class="validation-content">
+                                            <div class="validation-label">Cut-Off Time</div>
+                                            <div class="validation-detail">Can settle today if approved by 4:30 PM (2 hours 15 min remaining)</div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                                <div class="message-time">Today 2:16 PM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Payment Plan Preview -->
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number">3</span>
+                            <span class="step-title">Payment Plan Preview</span>
+                        </div>
+
+                        <div class="payment-plan" id="paymentPlan">
+                            <h4 style="margin-bottom: var(--space-2); color: var(--primary);">Payment Summary</h4>
+
+                            <div class="payment-plan-row">
+                                <span class="payment-plan-label">Beneficiary:</span>
+                                <span class="payment-plan-value">Acme Corp</span>
+                            </div>
+
+                            <div class="payment-plan-row">
+                                <span class="payment-plan-label">Account:</span>
+                                <span class="payment-plan-value">*7834 (Chase Bank)</span>
+                            </div>
+
+                            <div class="payment-plan-row editable">
+                                <span class="payment-plan-label">Amount:</span>
+                                <span class="payment-plan-value" id="amountField">$50,000.00</span>
+                            </div>
+
+                            <div class="payment-plan-row">
+                                <span class="payment-plan-label">From Account:</span>
+                                <span class="payment-plan-value">B3 Bank Operating (*4521)</span>
+                            </div>
+
+                            <div class="payment-plan-row">
+                                <span class="payment-plan-label">Settlement Date:</span>
+                                <span class="payment-plan-value">Today (if approved by 4:30 PM)</span>
+                            </div>
+
+                            <div class="payment-plan-row">
+                                <span class="payment-plan-label">Reference:</span>
+                                <span class="payment-plan-value">Invoice #ACM-2024-145</span>
+                            </div>
+
+                            <div class="payment-plan-row">
+                                <span class="payment-plan-label">Status:</span>
+                                <span class="payment-plan-value"><span class="badge badge-warning">Pending CFO Approval</span></span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+                            <button class="btn btn-primary" onclick="showApprovalModal()">
+                                Send for Approval
+                            </button>
+                            <button class="btn btn-secondary" onclick="enableEdit()">
+                                Modify Payment
+                            </button>
+                        </div>
+
+                        <div style="margin-top: var(--space-3); padding: var(--space-2); background: var(--success-light); border-radius: var(--radius-md); border-left: 4px solid var(--success);">
+                            <p style="font-size: var(--text-sm); color: var(--neutral-700);">
+                                <strong>Pre-validation benefit:</strong> This payment has been validated before submission, catching potential errors that would cause a 5-10% failure rate. Traditional approval takes 5-15 minutes; agentic approval typically completes in under 1 minute.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Note -->
+                <div style="margin-top: var(--space-4); padding: var(--space-3); background: var(--neutral-50); border-radius: var(--radius-md); border: 1px solid var(--neutral-200);">
+                    <h4 style="font-size: var(--text-sm); color: var(--neutral-700); margin-bottom: var(--space-2);">🔧 Technical Implementation</h4>
+                    <p style="font-size: var(--text-sm); color: var(--neutral-600); line-height: 1.6;">
+                        <strong>Validation API:</strong> B3 Bank pre-validation endpoint checks balance, limits, and beneficiary in real-time<br>
+                        <strong>Policy Engine:</strong> Treasury policy rules stored in B3 Bank platform<br>
+                        <strong>Cut-off Check:</strong> B3 Bank API returns cut-off times per payment type<br>
+                        <strong>Error Prevention:</strong> 70% of errors caught before submission
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Pain Points Card -->
+                <div class="sidebar-card">
+                    <h3 style="color: var(--danger);">⚠ Current Issues Without AI</h3>
+                    <ul class="issues">
+                        <li>5-10% payment failure rate (invalid accounts, insufficient funds)</li>
+                        <li>Approval bottlenecks: 5-15 min per payment</li>
+                        <li>Manual validation leads to errors and rework</li>
+                        <li>No pre-submission error checking</li>
+                    </ul>
+                </div>
+
+                <!-- Benefits Card -->
+                <div class="sidebar-card">
+                    <h3 style="color: var(--success);">✓ Agentic Benefits</h3>
+                    <ul class="benefits">
+                        <li>Pre-submission validation catches 70% of errors</li>
+                        <li>Explainable approval context reduces time to &lt;1 min</li>
+                        <li>Payment failure rate drops to &lt;1.5%</li>
+                        <li>90% reduction in approval time</li>
+                        <li>Automated policy compliance checks</li>
+                    </ul>
+                </div>
+
+                <!-- Comparison Card -->
+                <div class="sidebar-card comparison-card">
+                    <h3>📊 Performance Comparison</h3>
+                    <p style="font-size: var(--text-sm); margin-bottom: var(--space-2);">
+                        <strong>Traditional Approval:</strong><br>
+                        5-15 minutes (manual review, validation, routing)
+                    </p>
+                    <p style="font-size: var(--text-sm);">
+                        <strong>Agentic Approval:</strong><br>
+                        &lt;1 minute (pre-validated, explainable context)
+                    </p>
+                    <div class="metric">
+                        90% Time Reduction
+                    </div>
+                    <div style="margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--neutral-200);">
+                        <p style="font-size: var(--text-sm); text-align: center;">
+                            <strong>Error Rate:</strong><br>
+                            5-10% → &lt;1.5%
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CFO Approval Modal -->
+    <div id="approvalModal" class="modal-overlay">
+        <div class="modal">
+            <h3 style="margin-bottom: var(--space-3); color: var(--neutral-900);">Send for CFO Approval</h3>
+
+            <div style="background: var(--primary-light); padding: var(--space-3); border-radius: var(--radius-md); margin-bottom: var(--space-3);">
+                <p style="font-size: var(--text-sm); margin-bottom: var(--space-2);"><strong>Payment Details:</strong></p>
+                <p style="font-size: var(--text-sm); color: var(--neutral-700);">
+                    Amount: $50,000.00<br>
+                    Beneficiary: Acme Corp<br>
+                    Reason: Exceeds $25,000 approval limit
+                </p>
+            </div>
+
+            <div style="background: var(--success-light); padding: var(--space-3); border-radius: var(--radius-md); margin-bottom: var(--space-3); border-left: 4px solid var(--success);">
+                <p style="font-size: var(--text-sm); color: var(--neutral-700);">
+                    <strong>✓ Approval sent to Jane Smith (CFO)</strong><br>
+                    <span style="font-size: var(--text-xs);">Notification sent via email and mobile push</span>
+                </p>
+            </div>
+
+            <p style="font-size: var(--text-sm); color: var(--neutral-600); margin-bottom: var(--space-3);">
+                Jane will receive a mobile notification with all validation details and can approve with a single tap. Typical approval time: &lt;1 minute.
+            </p>
+
+            <div style="display: flex; gap: var(--space-2); justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="closeApprovalModal()">Close</button>
+                <button class="btn btn-primary" onclick="closeApprovalModal()">Track Approval Status</button>
+            </div>
+        </div>
+    </div>
+
+    <!--
+    TECHNICAL ARCHITECTURE: PRE-VALIDATION PAYMENT FLOW
+
+    Primary Bank: B3 Bank (Big Blue Bank) - payment processing platform
+    Integration Type: Real-time validation API
+
+    Validation Flow:
+    1. User initiates payment via conversational interface
+    2. Agent parses intent (beneficiary, amount) from natural language
+    3. B3 Bank pre-validation API called with payment details:
+       - Beneficiary verification (account exists, active)
+       - Balance check (sufficient funds)
+       - Policy compliance (approval limits, dual control)
+       - Cut-off time validation (settlement timing)
+    4. Agent presents validation results with explainability
+    5. If approval needed, routes to appropriate approver with context
+    6. Approver receives mobile notification with all validation details
+    7. One-tap approval completes payment submission
+
+    Error Prevention:
+    - 70% of errors caught before submission (vs 5-10% failure rate)
+    - Invalid account detection
+    - Insufficient balance warnings
+    - Policy violation flagging
+    - Cut-off time awareness
+
+    Benefits:
+    - Approval time: 5-15 min → <1 min (90% reduction)
+    - Failure rate: 5-10% → <1.5%
+    - Explainable context reduces approver cognitive load
+    - Mobile-first approval workflow
+    - Automated compliance checking
+    -->
+
+    <script>
+        // Simulate validation progress
+        window.addEventListener('load', function() {
+            const progress = document.getElementById('validationProgress');
+            const results = document.getElementById('validationResults');
+
+            // Show progress for 1.5 seconds
+            progress.classList.add('active');
+            results.style.display = 'none';
+
+            setTimeout(function() {
+                progress.classList.remove('active');
+                results.style.display = 'flex';
+            }, 1500);
+        });
+
+        function showApprovalModal() {
+            document.getElementById('approvalModal').classList.add('active');
+        }
+
+        function closeApprovalModal() {
+            document.getElementById('approvalModal').classList.remove('active');
+        }
+
+        function enableEdit() {
+            const plan = document.getElementById('paymentPlan');
+            const amountField = document.getElementById('amountField');
+
+            if (plan.classList.contains('edit-mode')) {
+                plan.classList.remove('edit-mode');
+                amountField.contentEditable = 'false';
+            } else {
+                plan.classList.add('edit-mode');
+                amountField.contentEditable = 'true';
+                amountField.focus();
+
+                // Select all text
+                const range = document.createRange();
+                range.selectNodeContents(amountField);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('approvalModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeApprovalModal();
+            }
+        });
+    </script>
+</body>
+</html>

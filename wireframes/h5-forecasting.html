@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H5: Forecasting Accuracy - ML-Powered Predictions</title>
+    <style>
+        /* ===================================
+           DESIGN SYSTEM - REUSE ACROSS ALL MOCKUPS
+           =================================== */
+
+        :root {
+            /* Colors */
+            --primary: #1E40AF;
+            --primary-hover: #1E3A8A;
+            --primary-light: #DBEAFE;
+
+            --success: #059669;
+            --success-light: #D1FAE5;
+
+            --warning: #D97706;
+            --warning-light: #FEF3C7;
+
+            --danger: #DC2626;
+            --danger-light: #FEE2E2;
+
+            --neutral-50: #F9FAFB;
+            --neutral-100: #F3F4F6;
+            --neutral-200: #E5E7EB;
+            --neutral-300: #D1D5DB;
+            --neutral-400: #9CA3AF;
+            --neutral-500: #6B7280;
+            --neutral-700: #374151;
+            --neutral-900: #111827;
+
+            /* Spacing (8px grid) */
+            --space-1: 8px;
+            --space-2: 16px;
+            --space-3: 24px;
+            --space-4: 32px;
+            --space-5: 40px;
+            --space-6: 48px;
+
+            /* Typography */
+            --font-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            --font-mono: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+
+            --text-xs: 12px;
+            --text-sm: 14px;
+            --text-base: 16px;
+            --text-lg: 18px;
+            --text-xl: 20px;
+            --text-2xl: 24px;
+            --text-3xl: 32px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+            /* Borders */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+        }
+
+        /* ===================================
+           BASE STYLES
+           =================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-base);
+            font-size: var(--text-base);
+            color: var(--neutral-900);
+            background: var(--neutral-50);
+            line-height: 1.6;
+        }
+
+        /* ===================================
+           REUSABLE COMPONENTS
+           =================================== */
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: var(--space-2) var(--space-3);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neutral-200);
+        }
+
+        .btn-sm {
+            padding: var(--space-1) var(--space-2);
+            font-size: var(--text-sm);
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--neutral-200);
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: 4px var(--space-2);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .badge-neutral {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        /* Data Tables */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            text-align: left;
+            padding: var(--space-2);
+            border-bottom: 2px solid var(--neutral-200);
+            font-weight: 600;
+            color: var(--neutral-700);
+            font-size: var(--text-sm);
+        }
+
+        .table td {
+            padding: var(--space-2);
+            border-bottom: 1px solid var(--neutral-100);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            max-width: 600px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===================================
+           LAYOUT
+           =================================== */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-3);
+        }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--neutral-200);
+            padding: var(--space-3);
+            margin-bottom: var(--space-4);
+        }
+
+        .page-title {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--neutral-900);
+            margin-bottom: var(--space-1);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            color: var(--primary);
+            text-decoration: none;
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-2);
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+
+        /* ===================================
+           CUSTOM COMPONENTS FOR H5
+           =================================== */
+
+        /* Toggle buttons */
+        .toggle-group {
+            display: flex;
+            gap: var(--space-1);
+            background: var(--neutral-100);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            width: fit-content;
+        }
+
+        .toggle-btn {
+            padding: var(--space-1) var(--space-3);
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-sm);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--neutral-700);
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Chart container */
+        .chart-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--neutral-200);
+            margin-bottom: var(--space-4);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-3);
+        }
+
+        .chart-title {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--neutral-900);
+        }
+
+        /* Simple line chart visualization */
+        .chart {
+            position: relative;
+            height: 300px;
+            margin-bottom: var(--space-3);
+            margin-left: 80px;
+            margin-right: var(--space-2);
+        }
+
+        .chart-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .chart-grid-line {
+            width: 100%;
+            height: 1px;
+            background: var(--neutral-200);
+            position: relative;
+        }
+
+        .chart-grid-label {
+            position: absolute;
+            left: -75px;
+            top: -8px;
+            font-size: var(--text-xs);
+            color: var(--neutral-500);
+            width: 70px;
+            text-align: right;
+        }
+
+        .chart-data {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 var(--space-2);
+        }
+
+        .chart-bar-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            height: 100%;
+        }
+
+        .chart-bars {
+            display: flex;
+            gap: 4px;
+            align-items: flex-end;
+            flex: 1;
+            width: 100%;
+            justify-content: center;
+            position: relative;
+        }
+
+        .chart-bar {
+            width: 24px;
+            background: var(--primary);
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            position: relative;
+            transition: all 0.3s;
+            min-height: 10px;
+        }
+
+        .chart-bar.predicted {
+            background: var(--primary-light);
+            border: 2px solid var(--primary);
+        }
+
+        .chart-bar.actual {
+            background: var(--success);
+        }
+
+        .chart-bar:hover {
+            opacity: 0.8;
+        }
+
+        .chart-label {
+            margin-top: var(--space-1);
+            font-size: var(--text-xs);
+            color: var(--neutral-700);
+            font-weight: 500;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: var(--space-3);
+            justify-content: center;
+            font-size: var(--text-sm);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* Comparison section */
+        .comparison-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+        }
+
+        .comparison-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .comparison-card h3 {
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-2);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .comparison-card.before {
+            border-left: 4px solid var(--danger);
+        }
+
+        .comparison-card.after {
+            border-left: 4px solid var(--success);
+        }
+
+        .comparison-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .comparison-list li {
+            padding: var(--space-1) 0;
+            font-size: var(--text-sm);
+            color: var(--neutral-700);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-1);
+        }
+
+        .comparison-list li:before {
+            content: "•";
+            color: var(--neutral-400);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .sidebar-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .sidebar-card h3 {
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-2);
+            color: var(--neutral-900);
+        }
+
+        .sidebar-card.pain-points {
+            border-left: 4px solid var(--danger);
+        }
+
+        .sidebar-card.benefits {
+            border-left: 4px solid var(--success);
+        }
+
+        .sidebar-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-list li {
+            padding: var(--space-1) 0;
+            font-size: var(--text-sm);
+            color: var(--neutral-700);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-1);
+        }
+
+        .sidebar-list li:before {
+            content: "•";
+            color: var(--neutral-400);
+        }
+
+        .metric-highlight {
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            padding: var(--space-3);
+            margin-top: var(--space-2);
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .metric-label {
+            font-size: var(--text-sm);
+            color: var(--neutral-700);
+            margin-top: var(--space-1);
+        }
+
+        /* Mobile-first responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-section {
+                grid-template-columns: 1fr;
+            }
+
+            .chart {
+                height: 250px;
+            }
+
+            .table {
+                font-size: var(--text-sm);
+            }
+
+            .table th,
+            .table td {
+                padding: var(--space-1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!--
+    TECHNICAL ARCHITECTURE: CAMT.053 INTEGRATION
+
+    Primary Bank: B3 Bank (Big Blue Bank) - aggregator portal
+    Data Standard: SWIFT CAMT.053 (ISO 20022 XML)
+    Integration Type: Partnership API agreements
+
+    Data Flow:
+    1. Partner banks generate CAMT.053 messages (account statements)
+    2. Messages sent to B3 Bank via SWIFT network
+    3. B3 Bank parses XML, consolidates historical data
+    4. ML Models: ARIMA (time series), XGBoost (multi-factor), Prophet (seasonality)
+    5. Data inputs: CAMT.053 historical (3 months), AP aging, AR aging, payroll schedule
+    6. Continuous learning: Daily variance analysis → model retraining
+    7. Treasury Agent queries B3 Bank API, presents unified forecast
+
+    Update Frequency: Daily forecasting with continuous learning
+    Confidence intervals based on historical accuracy
+    -->
+
+    <div class="header">
+        <div class="container">
+            <a href="index.html" class="back-link">← Back to Index</a>
+            <h1 class="page-title">H5: Forecasting Accuracy - ML-Powered Predictions</h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Main Content Area -->
+            <div>
+                <!-- Chart Section -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2 class="chart-title">7-Day Cash Flow Forecast</h2>
+                        <div class="toggle-group">
+                            <button class="toggle-btn active" onclick="toggleView('7')">7 Days</button>
+                            <button class="toggle-btn" onclick="toggleView('30')">30 Days</button>
+                            <button class="toggle-btn" onclick="toggleView('90')">90 Days</button>
+                        </div>
+                    </div>
+
+                    <!-- Simple Chart Visualization -->
+                    <div class="chart" id="chart">
+                        <div class="chart-grid">
+                            <div class="chart-grid-line"><span class="chart-grid-label">$600K</span></div>
+                            <div class="chart-grid-line"><span class="chart-grid-label">$450K</span></div>
+                            <div class="chart-grid-line"><span class="chart-grid-label">$300K</span></div>
+                            <div class="chart-grid-line"><span class="chart-grid-label">$150K</span></div>
+                            <div class="chart-grid-line"><span class="chart-grid-label">$0</span></div>
+                        </div>
+                        <div class="chart-data" id="chartData">
+                            <!-- Monday -->
+                            <div class="chart-bar-group">
+                                <div class="chart-bars">
+                                    <div class="chart-bar actual" style="height: 68%;" title="Actual: $408K"></div>
+                                    <div class="chart-bar predicted" style="height: 68%;" title="Predicted: $408K"></div>
+                                </div>
+                                <div class="chart-label">Mon</div>
+                            </div>
+                            <!-- Tuesday -->
+                            <div class="chart-bar-group">
+                                <div class="chart-bars">
+                                    <div class="chart-bar actual" style="height: 83%;" title="Actual: $498K"></div>
+                                    <div class="chart-bar predicted" style="height: 83%;" title="Predicted: $498K"></div>
+                                </div>
+                                <div class="chart-label">Tue</div>
+                            </div>
+                            <!-- Wednesday -->
+                            <div class="chart-bar-group">
+                                <div class="chart-bars">
+                                    <div class="chart-bar actual" style="height: 62%;" title="Actual: $372K"></div>
+                                    <div class="chart-bar predicted" style="height: 62%;" title="Predicted: $372K"></div>
+                                </div>
+                                <div class="chart-label">Wed</div>
+                            </div>
+                            <!-- Thursday -->
+                            <div class="chart-bar-group">
+                                <div class="chart-bars">
+                                    <div class="chart-bar predicted" style="height: 45%;" title="Predicted: $270K"></div>
+                                </div>
+                                <div class="chart-label">Thu</div>
+                            </div>
+                            <!-- Friday -->
+                            <div class="chart-bar-group">
+                                <div class="chart-bars">
+                                    <div class="chart-bar predicted" style="height: 78%;" title="Predicted: $468K"></div>
+                                </div>
+                                <div class="chart-label">Fri</div>
+                            </div>
+                            <!-- Saturday -->
+                            <div class="chart-bar-group">
+                                <div class="chart-bars">
+                                    <div class="chart-bar predicted" style="height: 52%;" title="Predicted: $312K"></div>
+                                </div>
+                                <div class="chart-label">Sat</div>
+                            </div>
+                            <!-- Sunday -->
+                            <div class="chart-bar-group">
+                                <div class="chart-bars">
+                                    <div class="chart-bar predicted" style="height: 50%;" title="Predicted: $300K"></div>
+                                </div>
+                                <div class="chart-label">Sun</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: var(--success);"></div>
+                            <span>Actual</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: var(--primary-light); border: 2px solid var(--primary);"></div>
+                            <span>Predicted</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forecast Details Table -->
+                <div class="card" style="margin-bottom: var(--space-4);">
+                    <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-3);">Forecast Details</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Predicted Balance</th>
+                                    <th>Confidence</th>
+                                    <th>Key Drivers</th>
+                                    <th>Variance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Mon, Oct 14</strong></td>
+                                    <td>$408,000</td>
+                                    <td><span class="badge badge-success">93%</span></td>
+                                    <td>AR Collections $230K</td>
+                                    <td><span class="badge badge-success">+$12K (2.9%)</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tue, Oct 15</strong></td>
+                                    <td>$498,000</td>
+                                    <td><span class="badge badge-success">91%</span></td>
+                                    <td>Wire receipts $180K</td>
+                                    <td><span class="badge badge-success">+$12K (2.4%)</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Wed, Oct 16</strong></td>
+                                    <td>$372,000</td>
+                                    <td><span class="badge badge-success">89%</span></td>
+                                    <td>Vendor payments $140K</td>
+                                    <td><span class="badge badge-warning">-$12K (3.2%)</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Thu, Oct 17</strong></td>
+                                    <td>$270,000</td>
+                                    <td><span class="badge badge-warning">87%</span></td>
+                                    <td>Payroll $125K</td>
+                                    <td><span class="badge badge-neutral">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fri, Oct 18</strong></td>
+                                    <td>$468,000</td>
+                                    <td><span class="badge badge-warning">85%</span></td>
+                                    <td>Customer deposits $320K</td>
+                                    <td><span class="badge badge-neutral">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sat, Oct 19</strong></td>
+                                    <td>$312,000</td>
+                                    <td><span class="badge badge-warning">82%</span></td>
+                                    <td>Automated clearing $95K</td>
+                                    <td><span class="badge badge-neutral">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sun, Oct 20</strong></td>
+                                    <td>$300,000</td>
+                                    <td><span class="badge badge-warning">80%</span></td>
+                                    <td>Weekend minimal activity</td>
+                                    <td><span class="badge badge-neutral">Pending</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Model Performance Metrics -->
+                <div class="card" style="margin-bottom: var(--space-4);">
+                    <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-3);">Model Performance Metrics</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-3);">
+                        <div style="text-align: center; padding: var(--space-2); background: var(--success-light); border-radius: var(--radius-md);">
+                            <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--success);">90%</div>
+                            <div style="font-size: var(--text-sm); color: var(--neutral-700); margin-top: var(--space-1);">Accuracy within ±5%</div>
+                        </div>
+                        <div style="text-align: center; padding: var(--space-2); background: var(--primary-light); border-radius: var(--radius-md);">
+                            <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--primary);">30 Days</div>
+                            <div style="font-size: var(--text-sm); color: var(--neutral-700); margin-top: var(--space-1);">Historical performance</div>
+                        </div>
+                        <div style="text-align: center; padding: var(--space-2); background: var(--warning-light); border-radius: var(--radius-md);">
+                            <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--warning);">3.2%</div>
+                            <div style="font-size: var(--text-sm); color: var(--neutral-700); margin-top: var(--space-1);">Average variance</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: var(--space-3); padding: var(--space-3); background: var(--neutral-50); border-radius: var(--radius-md);">
+                        <p style="font-size: var(--text-sm); color: var(--neutral-700); margin-bottom: var(--space-1);"><strong>Model Details:</strong></p>
+                        <ul style="font-size: var(--text-sm); color: var(--neutral-700); margin-left: var(--space-3);">
+                            <li>ARIMA: Time series patterns and trends</li>
+                            <li>XGBoost: Multi-factor regression (AP, AR, payroll)</li>
+                            <li>Prophet: Seasonal patterns and holidays</li>
+                            <li>Continuous learning: Daily retraining on variance data</li>
+                        </ul>
+                        <button class="btn btn-secondary btn-sm" style="margin-top: var(--space-2);" onclick="showModelDetails()">View Model Details</button>
+                    </div>
+                </div>
+
+                <!-- Before/After Comparison -->
+                <div class="comparison-section">
+                    <div class="comparison-card before">
+                        <h3>
+                            <span style="color: var(--danger);">❌</span>
+                            Before: Manual Spreadsheet
+                        </h3>
+                        <ul class="comparison-list">
+                            <li>30-60 min/day manual updates</li>
+                            <li>Static averages & formulas</li>
+                            <li>Error-prone (typos, missed inputs)</li>
+                            <li>&lt;25% rate as above average</li>
+                            <li>Missed investment opportunities</li>
+                            <li>Unexpected overdraft fees</li>
+                            <li>No confidence intervals</li>
+                        </ul>
+                        <div class="metric-highlight" style="background: var(--danger-light);">
+                            <span class="metric-value" style="color: var(--danger);">&lt;25%</span>
+                            <span class="metric-label">User satisfaction</span>
+                        </div>
+                    </div>
+
+                    <div class="comparison-card after">
+                        <h3>
+                            <span style="color: var(--success);">✅</span>
+                            After: ML-Powered
+                        </h3>
+                        <ul class="comparison-list">
+                            <li>&lt;5 min/day (automated)</li>
+                            <li>Multi-factor ML models</li>
+                            <li>Continuous learning & improvement</li>
+                            <li>90% accuracy within ±5%</li>
+                            <li>Proactive funding recommendations</li>
+                            <li>70-80% cost reduction</li>
+                            <li>Confidence intervals & drivers</li>
+                        </ul>
+                        <div class="metric-highlight">
+                            <span class="metric-value">90%</span>
+                            <span class="metric-label">Target accuracy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Callout -->
+                <div class="card" style="background: linear-gradient(135deg, var(--primary-light) 0%, var(--success-light) 100%); border: 2px solid var(--primary);">
+                    <div style="text-align: center;">
+                        <div style="font-size: var(--text-lg); font-weight: 600; color: var(--neutral-900); margin-bottom: var(--space-2);">
+                            Time & Accuracy Improvement
+                        </div>
+                        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: var(--space-3);">
+                            <div>
+                                <div style="font-size: var(--text-sm); color: var(--neutral-700);">Manual Forecasting</div>
+                                <div style="font-size: var(--text-xl); font-weight: 700; color: var(--danger);">30-60 min/day</div>
+                                <div style="font-size: var(--text-xl); font-weight: 700; color: var(--danger);">&lt;25% satisfied</div>
+                            </div>
+                            <div style="font-size: var(--text-2xl); color: var(--neutral-400);">→</div>
+                            <div>
+                                <div style="font-size: var(--text-sm); color: var(--neutral-700);">ML-Powered</div>
+                                <div style="font-size: var(--text-xl); font-weight: 700; color: var(--success);">&lt;5 min/day</div>
+                                <div style="font-size: var(--text-xl); font-weight: 700; color: var(--success);">90% accuracy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Pain Points -->
+                <div class="sidebar-card pain-points">
+                    <h3>Current Issues Without AI</h3>
+                    <ul class="sidebar-list">
+                        <li>&lt;25% rate forecasting capabilities as above average</li>
+                        <li>Spreadsheet-based methods (manual, error-prone)</li>
+                        <li>93% experienced avoidable costs from inaccurate forecasting</li>
+                        <li>Missed investment opportunities</li>
+                        <li>Unexpected overdraft fees</li>
+                        <li>30-60 min/day manual effort</li>
+                    </ul>
+                    <div class="metric-highlight" style="background: var(--danger-light);">
+                        <span class="metric-value" style="color: var(--danger);">&lt;25%</span>
+                        <span class="metric-label">Rate forecasting as above average</span>
+                    </div>
+                </div>
+
+                <!-- Benefits -->
+                <div class="sidebar-card benefits">
+                    <h3>Agentic Benefits</h3>
+                    <ul class="sidebar-list">
+                        <li>ML models (ARIMA, XGBoost, Prophet) with 90% accuracy</li>
+                        <li>Automated daily forecasting (&lt;5 min vs 30-60 min)</li>
+                        <li>70-80% reduction in avoidable costs</li>
+                        <li>Continuous learning improves accuracy over time</li>
+                        <li>Confidence intervals for risk management</li>
+                        <li>Key driver insights for better planning</li>
+                    </ul>
+                    <div class="metric-highlight">
+                        <span class="metric-value">90%</span>
+                        <span class="metric-label">Accuracy within ±5%</span>
+                    </div>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="sidebar-card">
+                    <h3>Key Metrics</h3>
+                    <div style="padding: var(--space-2); background: var(--neutral-50); border-radius: var(--radius-md); margin-bottom: var(--space-2);">
+                        <div style="font-size: var(--text-sm); color: var(--neutral-700); margin-bottom: var(--space-1);"><strong>Time Savings</strong></div>
+                        <div style="font-size: var(--text-lg); font-weight: 600; color: var(--primary);">92% reduction</div>
+                        <div style="font-size: var(--text-xs); color: var(--neutral-500);">30-60 min → &lt;5 min daily</div>
+                    </div>
+                    <div style="padding: var(--space-2); background: var(--neutral-50); border-radius: var(--radius-md); margin-bottom: var(--space-2);">
+                        <div style="font-size: var(--text-sm); color: var(--neutral-700); margin-bottom: var(--space-1);"><strong>Cost Reduction</strong></div>
+                        <div style="font-size: var(--text-lg); font-weight: 600; color: var(--success);">70-80%</div>
+                        <div style="font-size: var(--text-xs); color: var(--neutral-500);">Avoidable costs eliminated</div>
+                    </div>
+                    <div style="padding: var(--space-2); background: var(--neutral-50); border-radius: var(--radius-md);">
+                        <div style="font-size: var(--text-sm); color: var(--neutral-700); margin-bottom: var(--space-1);"><strong>Accuracy Improvement</strong></div>
+                        <div style="font-size: var(--text-lg); font-weight: 600; color: var(--warning);">260%</div>
+                        <div style="font-size: var(--text-xs); color: var(--neutral-500);">&lt;25% → 90% satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Model Details -->
+    <div class="modal-overlay" id="modelModal">
+        <div class="modal">
+            <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">ML Model Details</h2>
+            <div style="margin-bottom: var(--space-3);">
+                <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">Data Sources</h3>
+                <ul style="margin-left: var(--space-3); color: var(--neutral-700);">
+                    <li>CAMT.053 historical transactions (3 months)</li>
+                    <li>Accounts Payable aging reports</li>
+                    <li>Accounts Receivable aging reports</li>
+                    <li>Payroll schedule and patterns</li>
+                    <li>Seasonal business patterns</li>
+                    <li>Holiday calendar</li>
+                </ul>
+            </div>
+            <div style="margin-bottom: var(--space-3);">
+                <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">Model Types</h3>
+                <div style="padding: var(--space-2); background: var(--neutral-50); border-radius: var(--radius-md); margin-bottom: var(--space-2);">
+                    <div style="font-weight: 600; margin-bottom: var(--space-1);">ARIMA (AutoRegressive Integrated Moving Average)</div>
+                    <div style="font-size: var(--text-sm); color: var(--neutral-700);">Captures time series patterns, trends, and autocorrelation in cash flow data.</div>
+                </div>
+                <div style="padding: var(--space-2); background: var(--neutral-50); border-radius: var(--radius-md); margin-bottom: var(--space-2);">
+                    <div style="font-weight: 600; margin-bottom: var(--space-1);">XGBoost (Extreme Gradient Boosting)</div>
+                    <div style="font-size: var(--text-sm); color: var(--neutral-700);">Multi-factor regression considering AP, AR, payroll, and other business drivers.</div>
+                </div>
+                <div style="padding: var(--space-2); background: var(--neutral-50); border-radius: var(--radius-md);">
+                    <div style="font-weight: 600; margin-bottom: var(--space-1);">Prophet</div>
+                    <div style="font-size: var(--text-sm); color: var(--neutral-700);">Handles seasonality, holidays, and irregular events with automatic changepoint detection.</div>
+                </div>
+            </div>
+            <div style="margin-bottom: var(--space-3);">
+                <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-2);">Continuous Learning</h3>
+                <p style="font-size: var(--text-sm); color: var(--neutral-700);">
+                    Models are retrained daily based on variance analysis. Actual results vs predictions are analyzed to improve accuracy over time.
+                </p>
+            </div>
+            <button class="btn btn-primary" onclick="closeModelDetails()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Toggle between 7/30/90 day views
+        function toggleView(days) {
+            // Update active button
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update chart (in a real app, this would fetch different data)
+            const chartData = document.getElementById('chartData');
+
+            if (days === '7') {
+                // Already showing 7-day view
+                console.log('Showing 7-day forecast');
+            } else if (days === '30') {
+                console.log('Showing 30-day forecast (simulated)');
+                // In a real app, update chart with 30-day data
+            } else if (days === '90') {
+                console.log('Showing 90-day forecast (simulated)');
+                // In a real app, update chart with 90-day data
+            }
+        }
+
+        // Show model details modal
+        function showModelDetails() {
+            document.getElementById('modelModal').classList.add('active');
+        }
+
+        // Close model details modal
+        function closeModelDetails() {
+            document.getElementById('modelModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('modelModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModelDetails();
+            }
+        });
+    </script>
+</body>
+</html>

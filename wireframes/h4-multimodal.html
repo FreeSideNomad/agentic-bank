@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treasury Agent - Multi-Modal Flexibility</title>
+    <style>
+        /* ===================================
+           DESIGN SYSTEM - REUSE ACROSS ALL MOCKUPS
+           =================================== */
+
+        :root {
+            /* Colors */
+            --primary: #1E40AF;
+            --primary-hover: #1E3A8A;
+            --primary-light: #DBEAFE;
+
+            --success: #059669;
+            --success-light: #D1FAE5;
+
+            --warning: #D97706;
+            --warning-light: #FEF3C7;
+
+            --danger: #DC2626;
+            --danger-light: #FEE2E2;
+
+            --neutral-50: #F9FAFB;
+            --neutral-100: #F3F4F6;
+            --neutral-200: #E5E7EB;
+            --neutral-300: #D1D5DB;
+            --neutral-400: #9CA3AF;
+            --neutral-500: #6B7280;
+            --neutral-700: #374151;
+            --neutral-900: #111827;
+
+            /* Spacing (8px grid) */
+            --space-1: 8px;
+            --space-2: 16px;
+            --space-3: 24px;
+            --space-4: 32px;
+            --space-5: 40px;
+            --space-6: 48px;
+
+            /* Typography */
+            --font-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            --font-mono: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+
+            --text-xs: 12px;
+            --text-sm: 14px;
+            --text-base: 16px;
+            --text-lg: 18px;
+            --text-xl: 20px;
+            --text-2xl: 24px;
+            --text-3xl: 32px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+            /* Borders */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+        }
+
+        /* ===================================
+           BASE STYLES
+           =================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-base);
+            font-size: var(--text-base);
+            color: var(--neutral-900);
+            background: var(--neutral-50);
+            line-height: 1.6;
+        }
+
+        /* ===================================
+           REUSABLE COMPONENTS
+           =================================== */
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: var(--space-2) var(--space-3);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neutral-200);
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--neutral-200);
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: 4px var(--space-2);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .badge-neutral {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        /* Message Bubbles (Conversational UI) */
+        .message {
+            margin-bottom: var(--space-3);
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .message-user {
+            justify-content: flex-end;
+        }
+
+        .message-agent {
+            justify-content: flex-start;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+        }
+
+        .message-user .message-bubble {
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: var(--radius-sm);
+        }
+
+        .message-agent .message-bubble {
+            background: white;
+            color: var(--neutral-900);
+            border: 1px solid var(--neutral-200);
+            border-bottom-left-radius: var(--radius-sm);
+        }
+
+        /* Input Fields */
+        .input {
+            width: 100%;
+            padding: var(--space-2);
+            border: 1px solid var(--neutral-300);
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            font-family: var(--font-base);
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        /* ===================================
+           LAYOUT
+           =================================== */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-3);
+        }
+
+        /* Mobile-first responsive */
+        @media (min-width: 768px) {
+            .container {
+                padding: var(--space-4);
+            }
+        }
+
+        /* ===================================
+           PAGE SPECIFIC STYLES
+           =================================== */
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: var(--space-3);
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary-hover);
+        }
+
+        .page-header {
+            margin-bottom: var(--space-5);
+        }
+
+        .page-header h1 {
+            font-size: var(--text-3xl);
+            color: var(--neutral-900);
+            margin-bottom: var(--space-2);
+        }
+
+        .page-header p {
+            font-size: var(--text-lg);
+            color: var(--neutral-700);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+
+        @media (min-width: 968px) {
+            .main-content {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        /* Conversation Container */
+        .conversation-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--neutral-200);
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: var(--space-3);
+            padding: var(--space-2);
+        }
+
+        /* Input Toggle Area */
+        .input-area {
+            border-top: 1px solid var(--neutral-200);
+            padding-top: var(--space-3);
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: var(--space-2);
+            margin-bottom: var(--space-3);
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: var(--space-2);
+            border: 2px solid var(--neutral-300);
+            background: white;
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-1);
+        }
+
+        .mode-btn.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .mode-btn:hover:not(.active) {
+            border-color: var(--neutral-400);
+        }
+
+        /* Voice Listening Animation */
+        .voice-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-4);
+        }
+
+        .voice-container.active {
+            display: flex;
+        }
+
+        .mic-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .listening-text {
+            font-size: var(--text-lg);
+            color: var(--neutral-700);
+            font-weight: 600;
+        }
+
+        .voice-transcript {
+            font-size: var(--text-base);
+            color: var(--neutral-500);
+            text-align: center;
+            min-height: 24px;
+        }
+
+        /* Text Input Area */
+        .text-container {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .text-container.hidden {
+            display: none;
+        }
+
+        .text-container textarea {
+            flex: 1;
+            resize: none;
+            min-height: 60px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .pain-points-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .pain-points-card h3 {
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-2);
+            color: var(--neutral-900);
+        }
+
+        .pain-points-card h4 {
+            font-size: var(--text-base);
+            margin-top: var(--space-3);
+            margin-bottom: var(--space-1);
+            color: var(--danger);
+        }
+
+        .pain-points-card h4.benefits {
+            color: var(--success);
+        }
+
+        .pain-points-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .pain-points-card li {
+            padding: var(--space-1) 0;
+            color: var(--neutral-700);
+            font-size: var(--text-sm);
+            position: relative;
+            padding-left: var(--space-3);
+        }
+
+        .pain-points-card li:before {
+            content: "•";
+            position: absolute;
+            left: var(--space-1);
+            font-weight: bold;
+        }
+
+        /* Mobile Notification Mockup */
+        .mobile-mockup {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .mobile-mockup h3 {
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-3);
+            color: var(--neutral-900);
+        }
+
+        .phone-frame {
+            background: #1a1a1a;
+            border-radius: 30px;
+            padding: 12px;
+            max-width: 280px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .phone-screen {
+            background: #f0f0f0;
+            border-radius: 20px;
+            padding: var(--space-3);
+            position: relative;
+        }
+
+        .notification {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: var(--space-2);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--space-2);
+        }
+
+        .notification-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+            margin-bottom: var(--space-1);
+        }
+
+        .notification-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        .notification-title {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--neutral-900);
+        }
+
+        .notification-time {
+            font-size: var(--text-xs);
+            color: var(--neutral-500);
+            margin-left: auto;
+        }
+
+        .notification-body {
+            font-size: var(--text-sm);
+            color: var(--neutral-700);
+            margin-bottom: var(--space-2);
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: var(--space-1);
+        }
+
+        .notification-btn {
+            flex: 1;
+            padding: 6px 12px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .notification-btn.approve {
+            background: var(--success);
+            color: white;
+        }
+
+        .notification-btn.deny {
+            background: var(--neutral-200);
+            color: var(--neutral-700);
+        }
+
+        /* Comparison Metrics */
+        .comparison-card {
+            background: linear-gradient(135deg, var(--success-light) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-top: var(--space-4);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .comparison-card h3 {
+            font-size: var(--text-xl);
+            margin-bottom: var(--space-3);
+            color: var(--neutral-900);
+            text-align: center;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-2);
+        }
+
+        @media (min-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .comparison-item {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: var(--space-3);
+            text-align: center;
+        }
+
+        .comparison-label {
+            font-size: var(--text-sm);
+            color: var(--neutral-500);
+            margin-bottom: var(--space-1);
+        }
+
+        .comparison-value {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .comparison-value.old {
+            color: var(--neutral-400);
+            text-decoration: line-through;
+        }
+
+        .comparison-description {
+            font-size: var(--text-xs);
+            color: var(--neutral-600);
+            margin-top: var(--space-1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Back Link -->
+        <a href="index.html" class="back-link">
+            <span>←</span> Back to Index
+        </a>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>H4: Multi-Modal Flexibility - Voice/Text/Mobile</h1>
+            <p>Access your treasury assistant anywhere, anytime, using voice, text, or mobile push notifications</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Conversation Container -->
+            <div>
+                <div class="conversation-container">
+                    <!-- Messages Area -->
+                    <div class="messages-area" id="messagesArea">
+                        <div class="message message-user">
+                            <div class="message-bubble">
+                                What's my cash position?
+                            </div>
+                        </div>
+                        <div class="message message-agent">
+                            <div class="message-bubble">
+                                Your current cash position is $1,847,320 across 3 accounts.
+                                <br><br>
+                                <strong>B3 Bank Operating:</strong> $872,400<br>
+                                <strong>Chase Money Market:</strong> $643,200<br>
+                                <strong>Deutsche Bank EUR:</strong> €312,450 (~$331,720 USD)
+                                <br><br>
+                                <span class="badge badge-success">All accounts healthy</span>
+                                <span class="badge badge-neutral">Updated 2 min ago</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="input-area">
+                        <!-- Mode Toggle -->
+                        <div class="mode-toggle">
+                            <button class="mode-btn active" id="textModeBtn" onclick="switchToText()">
+                                <span>⌨️</span> Text
+                            </button>
+                            <button class="mode-btn" id="voiceModeBtn" onclick="switchToVoice()">
+                                <span>🎤</span> Voice
+                            </button>
+                        </div>
+
+                        <!-- Voice Container -->
+                        <div class="voice-container" id="voiceContainer">
+                            <div class="mic-icon">🎤</div>
+                            <div class="listening-text">Listening...</div>
+                            <div class="voice-transcript" id="voiceTranscript"></div>
+                        </div>
+
+                        <!-- Text Container -->
+                        <div class="text-container" id="textContainer">
+                            <textarea
+                                class="input"
+                                placeholder="Type your message here..."
+                                id="textInput"
+                            ></textarea>
+                            <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Pain Points Card -->
+                <div class="pain-points-card">
+                    <h3>Current vs. Agentic</h3>
+
+                    <h4>Current Issues Without AI</h4>
+                    <ul>
+                        <li>Desktop-only portals (not suitable for on-the-go)</li>
+                        <li>Mobile apps limited to simple tasks</li>
+                        <li>No hands-free voice interface</li>
+                    </ul>
+
+                    <h4 class="benefits">Agentic Benefits</h4>
+                    <ul>
+                        <li>Voice for quick queries (10 sec vs 2 min login)</li>
+                        <li>Mobile push approvals (&lt;60 sec vs 5-15 min desktop)</li>
+                        <li>85% task coverage across any context (vs 60%)</li>
+                        <li>40% improvement in task coverage</li>
+                    </ul>
+                </div>
+
+                <!-- Mobile Notification Mockup -->
+                <div class="mobile-mockup">
+                    <h3>Mobile Push Approval</h3>
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <div class="notification">
+                                <div class="notification-header">
+                                    <div class="notification-icon">💰</div>
+                                    <div class="notification-title">B3 Bank Treasury</div>
+                                    <div class="notification-time">now</div>
+                                </div>
+                                <div class="notification-body">
+                                    Approve payment to Acme Corp for $50,000?
+                                </div>
+                                <div class="notification-actions">
+                                    <button class="notification-btn approve" onclick="approvePayment()">Approve</button>
+                                    <button class="notification-btn deny">Deny</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Metrics -->
+        <div class="comparison-card">
+            <h3>Time Savings Comparison</h3>
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <div class="comparison-label">Voice Query</div>
+                    <div class="comparison-value">10 sec</div>
+                    <div class="comparison-description">Quick hands-free access</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Desktop Login (Old)</div>
+                    <div class="comparison-value old">2 min</div>
+                    <div class="comparison-description">Traditional portal access</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Mobile Approval</div>
+                    <div class="comparison-value">&lt;60 sec</div>
+                    <div class="comparison-description">vs 5-15 min desktop</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===================================
+        // VOICE SIMULATION & MODE SWITCHING
+        // ===================================
+
+        let currentMode = 'text';
+        let voiceSimulationTimeout = null;
+
+        function switchToText() {
+            currentMode = 'text';
+            document.getElementById('textModeBtn').classList.add('active');
+            document.getElementById('voiceModeBtn').classList.remove('active');
+            document.getElementById('textContainer').classList.remove('hidden');
+            document.getElementById('voiceContainer').classList.remove('active');
+
+            // Clear any voice simulation
+            if (voiceSimulationTimeout) {
+                clearTimeout(voiceSimulationTimeout);
+                voiceSimulationTimeout = null;
+            }
+        }
+
+        function switchToVoice() {
+            currentMode = 'voice';
+            document.getElementById('voiceModeBtn').classList.add('active');
+            document.getElementById('textModeBtn').classList.remove('active');
+            document.getElementById('voiceContainer').classList.add('active');
+            document.getElementById('textContainer').classList.add('hidden');
+
+            // Start voice simulation
+            simulateVoiceInput();
+        }
+
+        function simulateVoiceInput() {
+            const transcript = document.getElementById('voiceTranscript');
+            const fullText = "What's my cash position?";
+            const words = fullText.split(' ');
+            let currentIndex = 0;
+
+            transcript.textContent = '';
+
+            function addNextWord() {
+                if (currentIndex < words.length) {
+                    transcript.textContent += (currentIndex > 0 ? ' ' : '') + words[currentIndex];
+                    currentIndex++;
+                    voiceSimulationTimeout = setTimeout(addNextWord, 300);
+                } else {
+                    // After completing transcript, send message
+                    voiceSimulationTimeout = setTimeout(() => {
+                        sendVoiceMessage(fullText);
+                    }, 500);
+                }
+            }
+
+            voiceSimulationTimeout = setTimeout(addNextWord, 500);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('textInput');
+            const message = input.value.trim();
+
+            if (message) {
+                addUserMessage(message);
+                input.value = '';
+
+                // Simulate agent response after a delay
+                setTimeout(() => {
+                    addAgentResponse();
+                }, 1000);
+            }
+        }
+
+        function sendVoiceMessage(message) {
+            addUserMessage(message);
+            document.getElementById('voiceTranscript').textContent = '';
+
+            // Simulate agent response after a delay
+            setTimeout(() => {
+                addAgentResponse();
+                // Switch back to text mode
+                setTimeout(() => {
+                    switchToText();
+                }, 1500);
+            }, 1000);
+        }
+
+        function addUserMessage(message) {
+            const messagesArea = document.getElementById('messagesArea');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message message-user';
+            messageDiv.innerHTML = `<div class="message-bubble">${message}</div>`;
+            messagesArea.appendChild(messageDiv);
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+
+        function addAgentResponse() {
+            const messagesArea = document.getElementById('messagesArea');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message message-agent';
+            messageDiv.innerHTML = `
+                <div class="message-bubble">
+                    Your current cash position is $1,847,320 across 3 accounts.
+                    <br><br>
+                    <strong>B3 Bank Operating:</strong> $872,400<br>
+                    <strong>Chase Money Market:</strong> $643,200<br>
+                    <strong>Deutsche Bank EUR:</strong> €312,450 (~$331,720 USD)
+                    <br><br>
+                    <span class="badge badge-success">All accounts healthy</span>
+                    <span class="badge badge-neutral">Updated 2 min ago</span>
+                </div>
+            `;
+            messagesArea.appendChild(messageDiv);
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+
+        function approvePayment() {
+            alert('Payment approved! Notification sent to B3 Bank for processing.');
+        }
+
+        // Enable Enter key to send message
+        document.getElementById('textInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

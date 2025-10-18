@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H7: Trust & Differentiation - Explainable AI</title>
+    <style>
+        /* ===================================
+           DESIGN SYSTEM - REUSE ACROSS ALL MOCKUPS
+           =================================== */
+
+        :root {
+            /* Colors */
+            --primary: #1E40AF;
+            --primary-hover: #1E3A8A;
+            --primary-light: #DBEAFE;
+
+            --success: #059669;
+            --success-light: #D1FAE5;
+
+            --warning: #D97706;
+            --warning-light: #FEF3C7;
+
+            --danger: #DC2626;
+            --danger-light: #FEE2E2;
+
+            --neutral-50: #F9FAFB;
+            --neutral-100: #F3F4F6;
+            --neutral-200: #E5E7EB;
+            --neutral-300: #D1D5DB;
+            --neutral-400: #9CA3AF;
+            --neutral-500: #6B7280;
+            --neutral-700: #374151;
+            --neutral-900: #111827;
+
+            /* Spacing (8px grid) */
+            --space-1: 8px;
+            --space-2: 16px;
+            --space-3: 24px;
+            --space-4: 32px;
+            --space-5: 40px;
+            --space-6: 48px;
+
+            /* Typography */
+            --font-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            --font-mono: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+
+            --text-xs: 12px;
+            --text-sm: 14px;
+            --text-base: 16px;
+            --text-lg: 18px;
+            --text-xl: 20px;
+            --text-2xl: 24px;
+            --text-3xl: 32px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+            /* Borders */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+        }
+
+        /* ===================================
+           BASE STYLES
+           =================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-base);
+            font-size: var(--text-base);
+            color: var(--neutral-900);
+            background: var(--neutral-50);
+            line-height: 1.6;
+        }
+
+        /* ===================================
+           REUSABLE COMPONENTS
+           =================================== */
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: var(--space-2) var(--space-3);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #047857;
+        }
+
+        .btn-secondary {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neutral-200);
+        }
+
+        .btn-link {
+            background: transparent;
+            color: var(--primary);
+            padding: var(--space-1) var(--space-2);
+            text-decoration: underline;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--neutral-200);
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: 4px var(--space-2);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .badge-neutral {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        /* ===================================
+           LAYOUT
+           =================================== */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-3);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            color: var(--primary);
+            text-decoration: none;
+            margin-bottom: var(--space-3);
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .page-header {
+            margin-bottom: var(--space-4);
+        }
+
+        .page-header h1 {
+            font-size: var(--text-3xl);
+            color: var(--neutral-900);
+            margin-bottom: var(--space-2);
+        }
+
+        .page-header p {
+            font-size: var(--text-lg);
+            color: var(--neutral-500);
+        }
+
+        /* Main layout grid */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-4);
+        }
+
+        @media (min-width: 768px) {
+            .main-layout {
+                grid-template-columns: 2fr 1fr;
+            }
+
+            .container {
+                padding: var(--space-4);
+            }
+        }
+
+        /* ===================================
+           RECOMMENDATION CARD
+           =================================== */
+
+        .recommendation-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            box-shadow: var(--shadow-md);
+            border: 2px solid var(--primary-light);
+        }
+
+        .recommendation-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-3);
+        }
+
+        .recommendation-title {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--neutral-700);
+        }
+
+        .confidence-score {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+
+        .confidence-badge {
+            background: var(--success-light);
+            color: var(--success);
+            padding: 6px var(--space-2);
+            border-radius: var(--radius-md);
+            font-size: var(--text-base);
+            font-weight: 700;
+        }
+
+        .recommendation-content {
+            font-size: var(--text-xl);
+            color: var(--neutral-900);
+            margin-bottom: var(--space-4);
+            line-height: 1.5;
+        }
+
+        .recommendation-highlight {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .recommendation-actions {
+            display: flex;
+            gap: var(--space-2);
+            margin-bottom: var(--space-3);
+        }
+
+        /* Explainability Section */
+        .explainability-section {
+            border-top: 1px solid var(--neutral-200);
+            padding-top: var(--space-3);
+            margin-top: var(--space-3);
+        }
+
+        .explainability-toggle {
+            background: var(--neutral-100);
+            border: none;
+            width: 100%;
+            text-align: left;
+            padding: var(--space-2);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: var(--text-base);
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.2s;
+        }
+
+        .explainability-toggle:hover {
+            background: var(--neutral-200);
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s;
+        }
+
+        .toggle-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .explainability-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .explainability-content.expanded {
+            max-height: 500px;
+            padding-top: var(--space-3);
+        }
+
+        .explainability-content h4 {
+            font-size: var(--text-base);
+            color: var(--neutral-700);
+            margin-bottom: var(--space-2);
+        }
+
+        .explainability-content ul {
+            list-style: none;
+            margin-bottom: var(--space-3);
+        }
+
+        .explainability-content li {
+            padding: var(--space-2);
+            margin-bottom: var(--space-1);
+            background: var(--neutral-50);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--success);
+            font-size: var(--text-base);
+        }
+
+        .data-sources {
+            background: var(--primary-light);
+            padding: var(--space-2);
+            border-radius: var(--radius-md);
+            font-size: var(--text-sm);
+            color: var(--neutral-700);
+        }
+
+        .data-sources strong {
+            color: var(--primary);
+        }
+
+        /* ===================================
+           SIDEBAR
+           =================================== */
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .pain-points-card {
+            background: var(--danger-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            border: 2px solid var(--danger);
+        }
+
+        .pain-points-card h3 {
+            font-size: var(--text-lg);
+            color: var(--danger);
+            margin-bottom: var(--space-2);
+        }
+
+        .pain-points-card ul {
+            list-style: none;
+            font-size: var(--text-sm);
+            color: var(--neutral-900);
+        }
+
+        .pain-points-card li {
+            padding: var(--space-1) 0;
+            padding-left: var(--space-3);
+            position: relative;
+        }
+
+        .pain-points-card li::before {
+            content: "•";
+            position: absolute;
+            left: var(--space-1);
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        .benefits-card {
+            background: var(--success-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            border: 2px solid var(--success);
+        }
+
+        .benefits-card h3 {
+            font-size: var(--text-lg);
+            color: var(--success);
+            margin-bottom: var(--space-2);
+        }
+
+        .benefits-card ul {
+            list-style: none;
+            font-size: var(--text-sm);
+            color: var(--neutral-900);
+        }
+
+        .benefits-card li {
+            padding: var(--space-1) 0;
+            padding-left: var(--space-3);
+            position: relative;
+        }
+
+        .benefits-card li::before {
+            content: "✓";
+            position: absolute;
+            left: var(--space-1);
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .metric-highlight {
+            background: white;
+            padding: var(--space-2);
+            border-radius: var(--radius-md);
+            margin-top: var(--space-2);
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--success);
+            display: block;
+        }
+
+        .metric-label {
+            font-size: var(--text-sm);
+            color: var(--neutral-700);
+        }
+
+        /* ===================================
+           COMPARISON SECTION
+           =================================== */
+
+        .comparison-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--neutral-200);
+            margin-top: var(--space-4);
+        }
+
+        .comparison-section h3 {
+            font-size: var(--text-xl);
+            color: var(--neutral-900);
+            margin-bottom: var(--space-3);
+            text-align: center;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-3);
+        }
+
+        @media (min-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .comparison-item {
+            padding: var(--space-3);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .comparison-item.before {
+            background: var(--danger-light);
+            border: 2px solid var(--danger);
+        }
+
+        .comparison-item.after {
+            background: var(--success-light);
+            border: 2px solid var(--success);
+        }
+
+        .comparison-item h4 {
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-2);
+        }
+
+        .comparison-item.before h4 {
+            color: var(--danger);
+        }
+
+        .comparison-item.after h4 {
+            color: var(--success);
+        }
+
+        .comparison-stat {
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            margin: var(--space-2) 0;
+        }
+
+        .comparison-item.before .comparison-stat {
+            color: var(--danger);
+        }
+
+        .comparison-item.after .comparison-stat {
+            color: var(--success);
+        }
+
+        .comparison-desc {
+            font-size: var(--text-sm);
+            color: var(--neutral-700);
+        }
+
+        /* Success notification */
+        .success-notification {
+            display: none;
+            background: var(--success-light);
+            border: 2px solid var(--success);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            margin-top: var(--space-3);
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .success-notification.show {
+            display: flex;
+        }
+
+        .success-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Mobile-first responsive */
+        @media (min-width: 768px) {
+            .recommendation-card {
+                padding: var(--space-5);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!--
+    TECHNICAL ARCHITECTURE: EXPLAINABLE AI RECOMMENDATIONS
+
+    Primary Bank: B3 Bank (Big Blue Bank)
+    ML Model: Collaborative filtering on payment patterns
+    Data Sources:
+    - CAMT.053 payment history (12 months)
+    - ERP integration (invoice matching)
+    - Email integration (invoice detection)
+
+    Recommendation Engine:
+    1. Pattern recognition: Analyzes payment history for recurring patterns
+    2. Contextual matching: Correlates invoices with payment amounts
+    3. Confidence scoring: Based on pattern frequency + amount similarity
+    4. Explainability: Provides transparent reasoning for recommendations
+
+    Benefits vs Black Box AI:
+    - User can see WHY recommendation was made
+    - Data sources are transparent
+    - User trust increases 80% after 30 days
+    - Closes perception gap by 82% (56-point gap to <10 points)
+    -->
+
+    <div class="container">
+        <!-- Back to Index Link -->
+        <a href="index.html" class="back-link">
+            ← Back to Index
+        </a>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>H7: Trust & Differentiation - Explainable AI</h1>
+            <p>Building user trust through transparent, explainable recommendations</p>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Agent Recommendation Card -->
+                <div class="recommendation-card">
+                    <div class="recommendation-header">
+                        <span class="recommendation-title">Agent Recommendation</span>
+                        <div class="confidence-score">
+                            <span class="confidence-badge">94% Confidence</span>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-content">
+                        I recommend paying <span class="recommendation-highlight">AWS $8,200</span> from <span class="recommendation-highlight">B3 Bank Operating Account</span>
+                    </div>
+
+                    <div class="recommendation-actions">
+                        <button class="btn btn-success" id="approveBtn">Approve Payment</button>
+                        <button class="btn btn-secondary" id="modifyBtn">Modify</button>
+                    </div>
+
+                    <!-- Success Notification (hidden initially) -->
+                    <div class="success-notification" id="successNotification">
+                        <div class="success-icon">✓</div>
+                        <div>
+                            <strong>Payment Approved!</strong><br>
+                            AWS payment of $8,200 has been scheduled from B3 Bank Operating Account
+                        </div>
+                    </div>
+
+                    <!-- Explainability Section -->
+                    <div class="explainability-section">
+                        <button class="explainability-toggle" id="explainToggle">
+                            <span>Why this recommendation?</span>
+                            <span class="toggle-icon" id="toggleIcon">▼</span>
+                        </button>
+
+                        <div class="explainability-content" id="explainContent">
+                            <h4>Reasoning:</h4>
+                            <ul>
+                                <li><strong>Historical Pattern:</strong> Based on last 3 AWS payments (average $8,150)</li>
+                                <li><strong>Account Preference:</strong> Always paid from B3 Bank Operating (8 of 10 payments)</li>
+                                <li><strong>Invoice Match:</strong> Invoice #AWS-2024-03 detected in your email ($8,247)</li>
+                                <li><strong>Timing:</strong> Payment due April 15, 2024 - 3 days from now</li>
+                            </ul>
+
+                            <div class="data-sources">
+                                <strong>Data Sources:</strong> Payment history (12 months via CAMT.053), ERP integration (invoice matching), Email integration (automated invoice detection)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Section -->
+                <div class="comparison-section">
+                    <h3>Trust Impact: Black Box AI vs Explainable AI</h3>
+                    <div class="comparison-grid">
+                        <div class="comparison-item before">
+                            <h4>Black Box AI</h4>
+                            <div class="comparison-stat">Distrust</div>
+                            <div class="comparison-desc">
+                                "Why should I trust this recommendation?"<br>
+                                No reasoning provided<br>
+                                Users reject 60% of suggestions
+                            </div>
+                        </div>
+
+                        <div class="comparison-item after">
+                            <h4>Explainable AI</h4>
+                            <div class="comparison-stat">80% Trust</div>
+                            <div class="comparison-desc">
+                                After 30 days of usage<br>
+                                Transparent reasoning shown<br>
+                                Users accept 80% of suggestions
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Pain Points Card -->
+                <div class="pain-points-card">
+                    <h3>Current Issues Without AI</h3>
+                    <ul>
+                        <li>56-point perception gap (80% banks vs 24% customers say "great CX")</li>
+                        <li>40% can't distinguish between financial brands</li>
+                        <li>Self-service satisfaction only 52%</li>
+                        <li>Users don't trust black box recommendations</li>
+                    </ul>
+
+                    <div class="metric-highlight">
+                        <span class="metric-value" style="color: var(--danger);">56-point gap</span>
+                        <span class="metric-label">Perception disconnect</span>
+                    </div>
+                </div>
+
+                <!-- Benefits Card -->
+                <div class="benefits-card">
+                    <h3>Agentic Benefits</h3>
+                    <ul>
+                        <li>Explainable recommendations with transparent reasoning</li>
+                        <li>Personalized patterns and context memory</li>
+                        <li>Data sources clearly identified</li>
+                        <li>User trust increases to 80% after 30 days</li>
+                    </ul>
+
+                    <div class="metric-highlight">
+                        <span class="metric-value">82% Closure</span>
+                        <span class="metric-label">Gap reduced to &lt;10 points</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Explainability toggle functionality
+        const explainToggle = document.getElementById('explainToggle');
+        const explainContent = document.getElementById('explainContent');
+        const toggleIcon = document.getElementById('toggleIcon');
+
+        explainToggle.addEventListener('click', () => {
+            explainContent.classList.toggle('expanded');
+            toggleIcon.classList.toggle('expanded');
+        });
+
+        // Approve button functionality
+        const approveBtn = document.getElementById('approveBtn');
+        const successNotification = document.getElementById('successNotification');
+
+        approveBtn.addEventListener('click', () => {
+            successNotification.classList.add('show');
+            approveBtn.disabled = true;
+            approveBtn.textContent = 'Approved ✓';
+        });
+
+        // Modify button functionality
+        const modifyBtn = document.getElementById('modifyBtn');
+        const recommendationContent = document.querySelector('.recommendation-content');
+
+        modifyBtn.addEventListener('click', () => {
+            const currentText = recommendationContent.innerHTML;
+
+            // Make content editable
+            recommendationContent.innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+                    <label style="font-size: var(--text-sm); color: var(--neutral-700);">
+                        Beneficiary:
+                        <input type="text" class="input" value="AWS" style="margin-top: 4px;" />
+                    </label>
+                    <label style="font-size: var(--text-sm); color: var(--neutral-700);">
+                        Amount:
+                        <input type="number" class="input" value="8200" style="margin-top: 4px;" />
+                    </label>
+                    <label style="font-size: var(--text-sm); color: var(--neutral-700);">
+                        Account:
+                        <select class="input" style="margin-top: 4px;">
+                            <option selected>B3 Bank Operating Account</option>
+                            <option>B3 Bank Payroll Account</option>
+                            <option>Chase Business Account</option>
+                        </select>
+                    </label>
+                </div>
+            `;
+
+            modifyBtn.textContent = 'Save Changes';
+            modifyBtn.classList.remove('btn-secondary');
+            modifyBtn.classList.add('btn-primary');
+        });
+    </script>
+</body>
+</html>
